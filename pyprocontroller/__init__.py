@@ -22,10 +22,19 @@ their own handlers; we attach a ``NullHandler`` so the standard
 import logging
 
 from .controller import PPCController
+from .glyphs import BUTTON_COLORS, BUTTON_GLYPHS, format_button_rich
 from .inputs import Button, Stick
 
 logging.getLogger(__name__).addHandler(logging.NullHandler())
 
 __version__ = "0.1.0"
 
-__all__ = ["PPCController", "Button", "Stick", "__version__"]
+__all__ = [
+    "PPCController",
+    "Button",
+    "Stick",
+    "BUTTON_GLYPHS",
+    "BUTTON_COLORS",
+    "format_button_rich",
+    "__version__",
+]

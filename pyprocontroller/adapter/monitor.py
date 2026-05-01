@@ -20,6 +20,7 @@ from rich.live import Live
 from rich.panel import Panel
 from rich.table import Table
 
+from ..glyphs import format_button_rich
 from ..inputs import Stick
 from .source import ButtonEvent, InputEvent, StickEvent, TriggerEvent
 
@@ -142,24 +143,14 @@ def render_trigger(value: int, threshold: int, label: str) -> str:
 
 
 # ---- button glyphs for the "held" line ---------------------------------------
-
-_BUTTON_GLYPHS: dict[str, str] = {
-    "A": "[red]🅐[/red]",
-    "B": "[yellow]🅑[/yellow]",
-    "X": "[blue]🅧[/blue]",
-    "Y": "[green]🅥[/green]",
-    "DPAD_UP": "[bold]▲[/bold]",
-    "DPAD_RIGHT": "[bold]►[/bold]",
-    "DPAD_DOWN": "[bold]▼[/bold]",
-    "DPAD_LEFT": "[bold]◄[/bold]",
-}
+# The glyph + color tables and the rich-markup helper live in
+# ``pyprocontroller.glyphs``; any consumer (this module, eon_timer,
+# third-party code) can share them and non-rich consumers can build
+# their own renderer from the raw dicts.
 
 
 def _format_held_button(button) -> str:
-    glyph = _BUTTON_GLYPHS.get(button.value)
-    if glyph is not None:
-        return glyph
-    return f"[bold]{button.value}[/bold]"
+    return format_button_rich(button.value)
 
 
 # ---- the panel ---------------------------------------------------------------
